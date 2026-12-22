@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f4f1e9;
+  --bg-grid: rgba(207, 198, 177, 0.45);
+  --surface-card: #fffdf8;
+  --surface-board: #e9e4d7;
+  --surface-inset: #f7f4ec;
+  --ink-primary: #25262a;
+  --ink-secondary: #53535a;
+  --ink-muted: #6e6c73;
+  --border-ink: #25262a;
+
+  /* Classic LEGO 4-Color Palette (matching LEGO BatchLab / HuffmanLab series) */
+  --lego-red: #e74636;
+  --lego-red-edge: #a62824;
+  --lego-yellow: #f6c823;
+  --lego-yellow-edge: #b2820d;
+  --lego-yellow-ink: #2b271e;
+  --lego-blue: #2f79c3;
+  --lego-blue-edge: #1c508d;
+  --lego-green: #35925b;
+  --lego-green-edge: #1e613d;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans SC', 'Manrope', system-ui, -apple-system, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Noto Sans SC', sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single-elevation LEGO instruction sheet panel */
+.brick-panel,
+.lego-panel {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.brick-panel-flat {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-ink);
+  border-radius: 10px;
+}
+
+/* Studded LEGO sand baseplate surface */
+.lego-baseplate {
+  background-color: var(--surface-board);
+  border: 2px solid var(--border-ink);
+  border-radius: 10px;
+  background-image: radial-gradient(rgba(166, 156, 134, 0.55) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+/* Tactile LEGO brick button with physical press feel (matching series exactly) */
+.brick-btn,
+.lego-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 2px solid var(--border-ink);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--border-ink);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease;
+}
+
+.brick-btn:hover:not(:disabled),
+.lego-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.brick-btn:active:not(:disabled),
+.lego-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--border-ink);
+}
+
+.brick-btn:focus-visible,
+.lego-btn:focus-visible {
+  outline: 3px solid var(--lego-blue);
+  outline-offset: 2px;
+}
+
+.brick-btn:disabled,
+.lego-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: 1px 1px 0 var(--border-ink);
+}
+
+.brick-btn-red,
+.lego-btn-red {
+  background-color: var(--lego-red);
+  color: #ffffff;
+}
+.brick-btn-red:hover:not(:disabled),
+.lego-btn-red:hover:not(:disabled) {
+  background-color: #d63a2b;
+}
+
+.brick-btn-blue,
+.lego-btn-blue {
+  background-color: var(--lego-blue);
+  color: #ffffff;
+}
+.brick-btn-blue:hover:not(:disabled),
+.lego-btn-blue:hover:not(:disabled) {
+  background-color: #2669ad;
+}
+
+.brick-btn-yellow,
+.lego-btn-yellow {
+  background-color: var(--lego-yellow);
+  color: var(--lego-yellow-ink);
+}
+.brick-btn-yellow:hover:not(:disabled),
+.lego-btn-yellow:hover:not(:disabled) {
+  background-color: #e9bc17;
+}
+
+.brick-btn-green,
+.lego-btn-green {
+  background-color: var(--lego-green);
+  color: #ffffff;
+}
+.brick-btn-green:hover:not(:disabled),
+.lego-btn-green:hover:not(:disabled) {
+  background-color: #2c7e4e;
+}
+
+.brick-btn-neutral,
+.lego-btn-neutral {
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+}
+.brick-btn-neutral:hover:not(:disabled),
+.lego-btn-neutral:hover:not(:disabled) {
+  background-color: #f3eee0;
+}
+
+/* Presentation Mode scaling for classroom projectors */
+.presentation-mode {
+  font-size: 108%;
+}
+.presentation-mode .brick-panel,
+.presentation-mode .lego-panel {
+  box-shadow: 5px 5px 0 var(--border-ink);
+}
+
+/* Clean warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc6b1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a69c86;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+.katex-display {
+  margin: 0.35em 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
