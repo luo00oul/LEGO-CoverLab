@@ -1,5 +1,7 @@
 # LEGO CoverLab · 最小权顶点覆盖实验室
 
+**在线体验**　[https://luo00oul.github.io/LEGO-CoverLab/](https://luo00oul.github.io/LEGO-CoverLab/)
+
 湖南大学《算法设计与分析》第四次小班讨论 · 实现题 6-2
 
 一条街道只要有一端装了摄像头，就能受到监控。不同路口的安装费用各不相同，怎样花最少的钱覆盖整座城市？
