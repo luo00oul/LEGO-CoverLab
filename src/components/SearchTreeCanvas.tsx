@@ -18,8 +18,8 @@ interface PositionedNode {
   y: number;
 }
 
-const X_GAP = 86;
-const Y_GAP = 104;
+const X_GAP = 84;
+const Y_GAP = 100;
 const NODE_W = 74;
 const NODE_H = 48;
 
@@ -64,40 +64,34 @@ export function SearchTreeCanvas({
       list.sort((a, b) => (a.choice === 'include' ? -1 : 1) - (b.choice === 'include' ? -1 : 1));
     }
 
-    let leafCursor = 0;
-    const xMap = new Map<number, number>();
-
-    const assignX = (id: number) => {
-      const children = (childrenMap.get(id) ?? []).filter((c) => nodeMap.has(c.id));
-      if (children.length === 0) {
-        xMap.set(id, leafCursor * X_GAP);
-        leafCursor += 1;
-        return;
-      }
-      for (const child of children) assignX(child.id);
-      const firstX = xMap.get(children[0].id)!;
-      const lastX = xMap.get(children[children.length - 1].id)!;
-      xMap.set(id, (firstX + lastX) / 2);
-    };
-
-    if (nodeMap.has(0)) assignX(0);
-
+    // Lay out each depth in branch order. A finished leaf uses no space
+    // on subsequent rows. Keep parents near the centre of their children.
+    const rows: PositionedNode[][] = [];
     const posList: PositionedNode[] = [];
-    let maxDepth = 0;
-    let maxX = 0;
-    for (const n of visibleNodes) {
-      const x = (xMap.get(n.id) ?? 0) + 52;
-      const y = n.depth * Y_GAP + 50;
-      posList.push({node: n, x, y});
-      if (n.depth > maxDepth) maxDepth = n.depth;
-      if (x > maxX) maxX = x;
+    const visit = (node: SearchTreeNode) => {
+      const p = {node, x: 0, y: node.depth * Y_GAP + 52};
+      (rows[node.depth] ??= []).push(p);
+      posList.push(p);
+      for (const child of childrenMap.get(node.id) ?? []) visit(child);
+    };
+    const root = nodeMap.get(0);
+    if (root) visit(root);
+    const maxDepth = Math.max(0, rows.length - 1);
+    const half = Math.max(190, ...rows.map(row => row.length * X_GAP / 2 + 4));
+    const lookup = new Map(posList.map(p => [p.node.id, p]));
+    for (let depth = maxDepth; depth >= 0; depth--) {
+      const row = rows[depth] ?? [];
+      let left = 44;
+      row.forEach((p, i) => {
+        const children = childrenMap.get(p.node.id) ?? [];
+        const ideal = children.length
+          ? children.reduce((sum, child) => sum + lookup.get(child.id)!.x, 0) / children.length
+          : half + (i - (row.length - 1) / 2) * X_GAP;
+        const right = half * 2 - 44 - (row.length - 1 - i) * X_GAP;
+        p.x = depth === 0 ? half : Math.max(left, Math.min(ideal, right));
+        left = p.x + X_GAP;
+      });
     }
-
-    // Balance the visible extent around the root, including one-sided trees.
-    const rootX = (xMap.get(0) ?? 0) + 52;
-    const half = Math.max(190, rootX, maxX - rootX + 52);
-    for (const p of posList) p.x += half - rootX;
-
     const posMap = new Map(posList.map((p) => [p.node.id, p]));
     const edgeList: Array<{parent: PositionedNode; child: PositionedNode}> = [];
     for (const p of posList) {
@@ -209,8 +203,9 @@ export function SearchTreeCanvas({
       {/* Studded LEGO Sand Baseplate Viewport */}
       <div className="relative flex-1 overflow-hidden rounded-[10px] border-2 border-[#25262a] bg-gray-50 cursor-grab active:cursor-grabbing tree-stage min-h-[345px]">
         <svg
+          style={{minHeight: Math.min(632, Math.max(345, viewBoxH * 0.79))}}
           viewBox={`0 0 ${viewBoxW} ${viewBoxH}`}
-          className="absolute inset-0 w-full h-full"
+          className="w-full h-full"
           preserveAspectRatio="xMidYMin meet"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -257,7 +252,7 @@ export function SearchTreeCanvas({
                 dashArray = '5 3';
               }
 
-              const mx = parent.x + (child.x - parent.x) * 0.31;
+              const mx = parent.x + (child.x - parent.x) * 0.32;
               const my = (parent.y + child.y) / 2 - 12;
 
               return (
@@ -286,7 +281,7 @@ export function SearchTreeCanvas({
                     x={mx}
                     y={my + 5}
                     textAnchor="middle"
-                    fontSize="15"
+                    fontSize="18"
                     fontWeight="800"
                     fill={child.node.choice === 'include' ? '#485463' : '#64748B'}
                     className="font-mono"
@@ -428,7 +423,7 @@ export function SearchTreeCanvas({
                   <text
                     textAnchor="middle"
                     y="-5"
-                    fontSize="15"
+                    fontSize="17"
                     fontWeight="900"
                     fill={text}
                     className="font-mono tabular-nums"
@@ -437,8 +432,8 @@ export function SearchTreeCanvas({
                   </text>
                   <text
                     textAnchor="middle"
-                    y="15"
-                    fontSize="17"
+                    y="16"
+                    fontSize="19"
                     fontWeight="900"
                     fill={subText}
                     className="font-mono tabular-nums"
@@ -448,9 +443,9 @@ export function SearchTreeCanvas({
                   {tag && (
                     <g transform={`translate(0, ${-NODE_H / 2 - 14})`}>
                       <rect
-                        x="-28"
+                        x="-30"
                         y="-10"
-                        width="56"
+                        width="60"
                         height="20"
                         rx="4"
                         fill={tagBg}
@@ -460,7 +455,7 @@ export function SearchTreeCanvas({
                       <text
                         textAnchor="middle"
                         y="5"
-                        fontSize="15"
+                        fontSize="18"
                         fontWeight="800"
                         fill={tagText}
                       >

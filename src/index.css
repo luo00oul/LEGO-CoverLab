@@ -363,3 +363,12 @@ button:focus-visible, [role="button"]:focus-visible {
   .step-panels > div:nth-child(2) .items-center {flex-wrap:wrap}
   .step-panels > div > div:nth-child(2) {padding:8px}
 }
+
+.step-graph g[aria-label] g:has(.font-mono) rect:first-child {display:none}
+.step-graph g[aria-label] g:has(.font-mono) rect:nth-child(2) {fill:#f1f3f6}
+.step-panels .tree-stage {display:flex;align-items:flex-start}
+.step-panels .tree-stage > svg {position:static;flex:1;min-width:0}
+.step-view .step-panels > div:first-child .step-graph {max-height:480px}
+@media(max-width:999px) {
+  .step-panels .tree-stage > svg {min-height:360px!important}
+}
