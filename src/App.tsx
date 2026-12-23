@@ -100,7 +100,7 @@ export default function App() {
           />
         ) : (
           <header className="sticky top-0 z-30 border-b-2 border-[#25262a] bg-[#f4f1e9]/95 backdrop-blur-xs">
-            <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-8 px-4 py-3 md:px-6">
+            <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 px-3 py-3 md:px-6">
               {/* Zone 1: Exact series red square brick badge + wordmark */}
               <button
                 type="button"
@@ -112,7 +112,7 @@ export default function App() {
                   aria-hidden="true"
                   className="relative flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#25262a] bg-[#e74636] text-xs font-extrabold text-white shadow-[2px_2px_0_#25262a]"
                 >
-                  C
+                  <span className="brand-studs" />
                 </span>
                 <span>
                   LEGO <span className="text-[#e74636]">CoverLab</span>
@@ -122,7 +122,7 @@ export default function App() {
               {/* Zone 2: Clean single-line text nav with #e74636 underline */}
               <nav
                 aria-label="主导航"
-                className="hidden lg:flex items-center gap-6 text-sm font-bold text-[#53535a]"
+                className="hidden xl:flex items-center gap-5 text-sm font-bold text-[#53535a]"
               >
                 {CHAPTERS.map((ch) => {
                   const active = pageIdx === ch.id;
@@ -160,11 +160,12 @@ export default function App() {
             {/* Mobile / Tablet scrollable nav strip */}
             <nav
               aria-label="移动端导航"
-              className="flex items-center gap-4 overflow-x-auto border-t border-[#25262a]/15 px-4 py-2 text-xs font-bold text-[#53535a] lg:hidden"
+              className="flex items-center gap-4 overflow-x-auto border-t border-[#25262a]/15 px-4 py-2 text-xs font-bold text-[#53535a] xl:hidden"
             >
               <button
                 type="button"
                 onClick={() => goTo(0)}
+                aria-current={pageIdx === 0 ? 'page' : undefined}
                 className={`min-h-[34px] inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                   pageIdx === 0
                     ? 'border-[#e74636] text-[#25262a]'
@@ -180,6 +181,7 @@ export default function App() {
                     key={ch.id}
                     type="button"
                     onClick={() => goTo(ch.id)}
+                    aria-current={active ? 'page' : undefined}
                     className={`min-h-[34px] inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                       active
                         ? 'border-[#e74636] text-[#25262a]'
@@ -204,7 +206,7 @@ export default function App() {
               exit={{opacity: 0, y: -6}}
               transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
             >
-              {pageIdx === 0 && <CoverPage onStart={() => goTo(1)} />}
+              {pageIdx === 0 && <CoverPage onStart={() => goTo(1)} onChallenge={() => goTo(3)} />}
               {pageIdx === 1 && <IntroChapter onNext={() => goTo(2)} />}
               {pageIdx === 2 && <ModelingChapter onNext={() => goTo(3)} />}
               {pageIdx === 3 && <ChallengeChapter onNext={() => goTo(4)} />}
