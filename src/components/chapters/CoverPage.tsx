@@ -1,7 +1,62 @@
 import {useEffect, useState} from 'react';
 import {ArrowRight, Pause, Play, StepForward} from 'lucide-react';
 import {COURSE_INFO, SAMPLE_EDGES, SAMPLE_VERTICES, TEAM_MEMBERS} from '../../data/problemData';
-import {GraphCanvas} from '../GraphCanvas';
+
+// Keep the cover schematic separate from the detailed teaching maps.
+const positions: Record<number, [number, number]> = {
+  1: [64, 86], 3: [64, 230], 7: [204, 52], 6: [204, 178],
+  4: [356, 86], 5: [356, 230], 2: [496, 158],
+};
+
+function CityPreview({selected}: {selected: Set<number>}) {
+  return (
+    <svg viewBox="0 0 560 316" className="block w-full bg-[#f8f8f2]" role="img"
+      aria-label={'已安装摄像头的路口：' + (Array.from(selected).join('、') || '无')}>
+      {SAMPLE_EDGES.map(({u, v, street}) => {
+        const [x1, y1] = positions[u];
+        const [x2, y2] = positions[v];
+        const active = selected.has(u) || selected.has(v);
+        return (
+          <line key={street} x1={x1} y1={y1} x2={x2} y2={y2}
+            stroke={active ? '#268158' : '#a2abae'} strokeWidth={active ? 8 : 5}
+            strokeDasharray={active ? undefined : '9 10'} strokeLinecap="round"
+            className="transition-colors duration-300">
+            <title>{street} · {active ? '已覆盖' : '未覆盖'}</title>
+          </line>
+        );
+      })}
+      {SAMPLE_VERTICES.map(({id, landmark, weight}) => {
+        const [x, y] = positions[id];
+        const active = selected.has(id);
+        return (
+          <g key={id} transform={`translate(${x} ${y})`}>
+            <title>{landmark} · 安装费用 {weight} · {active ? '已安装' : '未安装'}</title>
+            <circle cy="4" r="26" fill={active ? '#125238' : '#bcc4c5'} />
+            <circle r="26" fill={active ? '#20774b' : '#fff'}
+              stroke={active ? '#125238' : '#46515a'} strokeWidth="2.5" />
+            <text y="1" textAnchor="middle" dominantBaseline="central" fontSize="24"
+              fontWeight="800" fill={active ? 'white' : '#25262a'}>{id}</text>
+            {active && (
+              <g transform="translate(19 -20)">
+                <circle r="11" fill="#ffce32" stroke="#28332c" strokeWidth="2" />
+                <path d="M-5 0l3 3 7-7" fill="none" stroke="#28332c" strokeWidth="2.5"
+                  strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            )}
+          </g>
+        );
+      })}
+      <g fontSize="17" fontWeight="600" fill="#38443d">
+        <circle cx="87" cy="287" r="8" fill="#20774b" />
+        <text x="103" y="293">已安装</text>
+        <path d="M229 287h32" stroke="#268158" strokeWidth="6" strokeLinecap="round" />
+        <text x="271" y="293">已覆盖</text>
+        <path d="M391 287h32" stroke="#899499" strokeWidth="4" strokeDasharray="7 5" />
+        <text x="433" y="293">未覆盖</text>
+      </g>
+    </svg>
+  );
+}
 
 const sequence = [1, 3, 4, 5, 7];
 
@@ -55,15 +110,14 @@ export function CoverPage({onStart, onChallenge}: {onStart: () => void; onChalle
             </button>
           </div>
         </div>
-        <GraphCanvas vertices={SAMPLE_VERTICES} edges={SAMPLE_EDGES} mode="city"
-          showCityOverlay showCameras selectedIds={selected} />
+        <CityPreview selected={selected} />
         <dl className="city-stats">
           <div><dt>摄像头</dt><dd>{step}</dd></div>
           <div><dt>覆盖道路</dt><dd>{covered} / {SAMPLE_EDGES.length}</dd></div>
           <div><dt>总费用</dt><dd>{cost}</dd></div>
         </dl>
         <p className="px-3 pb-4 text-center text-sm font-bold text-emerald-800">
-          {complete ? '所有道路已覆盖' : '绿色道路已覆盖，还剩 ' + (SAMPLE_EDGES.length - covered) + ' 条'}
+          {complete ? '所有道路已覆盖' : '还剩 ' + (SAMPLE_EDGES.length - covered) + ' 条道路未覆盖'}
         </p>
       </section>
     </div>
