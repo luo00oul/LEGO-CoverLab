@@ -290,3 +290,76 @@ button:focus-visible, [role="button"]:focus-visible {
   .cover-copy button { flex: 1; padding-inline: 8px; font-size: 14px; }
   .brick-panel:not(.city-board), .lego-panel { box-shadow: 2px 3px 0 #25262a38; }
 }
+
+/* Cover and chapter 05 only */
+.lab-view {
+  --surface-card: #fff;
+  --lego-blue: #185ac5;
+  background: #f6f7f9;
+  color: #20252c;
+}
+.lab-view header, .lab-view footer { background:white; border-color:#dfe3e9; border-width:0 0 1px }
+.lab-view footer { border-width:1px 0 0; margin-top:12px }
+.lab-view :is(.text-xs,[class*="text-[10"],[class*="text-[11"],[class*="text-[12"]) {font-size:14px;line-height:1.45}
+.lab-view :is(.brick-panel,main div.border-2,main div.border-b-2,main div.border-t-2,header button span) {
+  border-color:#dce0e6; box-shadow:none;
+}
+.lab-view :is(.brick-panel,main div.border-2) {border-width:1px}
+.lab-view main div.border-b-2 {border-bottom-width:1px}
+.lab-view main div.border-t-2 {border-top-width:1px}
+.lab-view :is(.lego-btn,.brick-btn){border-width:1px;box-shadow:0 2px 0 #172435;border-radius:8px}
+.lab-view :is(.lego-btn-yellow,.brick-btn-blue,.brick-btn-yellow) {background:#185ac5;color:white;border-color:#104499}
+.lab-view :is(.lego-btn-yellow,.brick-btn-blue,.brick-btn-yellow):hover:not(:disabled){background:#104499}
+.lab-view header button:first-child > span:first-child {background:#242930;border:none}
+.lab-view header button span span:not(.brand-studs),.lab-view .cover-copy h1 span {color:#242930}
+.lab-view nav button[aria-current=page] {color:#185ac5;border-color:#185ac5}
+.lab-view nav button[aria-current=page]::after {background:#185ac5}
+.lab-view .kit-number {background:#e9ecf0;border:0;box-shadow:none;color:#303743}
+.lab-view .cover-copy h1 {font-size:clamp(34px,4.7vw,66px)}
+
+
+.lab-view .city-board > svg {border:0;border-block:1px solid #e4e7eb}
+.lab-view .city-board h2,.lab-view .city-stats dt {font-size:16px}
+.lab-view main {max-width:1700px;padding-block:18px}
+.step-panels {grid-template-columns:minmax(0,1fr)}
+.step-panels > div > div:first-child {background:white;border-color:#e2e5ea}
+.step-panels > div > div:first-child [aria-hidden] {display:none}
+.step-panels > div > div:first-child .truncate {font-size:17px}
+.step-view h2 {font-size:clamp(18px,1.6vw,23px);line-height:1.5}
+.step-view > div:first-child button {padding-inline:10px}
+.step-graph {margin-block:auto}
+.step-graph > rect {display:none}
+.step-graph [stroke="#2f79c3"] {stroke:#947000}
+.step-graph [fill="#35925b"] {fill:#197348}
+.step-graph g[aria-label] g circle[fill="#f6c823"] {fill:white}
+.step-graph g[aria-label] g circle[fill="#b2820d"] {fill:#455160}
+.step-graph g[aria-label] g:has(.font-mono) rect {stroke:none}
+.step-view .tree-stage {background:#f7f8fa}
+.step-view .tree-stage > div {box-shadow:none;border:1px solid #dce0e6}
+.step-view .truncate {white-space:normal;overflow-wrap:anywhere}
+.step-view .tree-stage svg {touch-action:none}
+.step-view button {font-size:14px}
+.lab-view .sticky:not(header) [class*="bg-[#f6c823]"] {background:#185ac5;color:white;border-color:#185ac5}
+.lab-view .sticky:not(header) [class*="text-[#f6c823]"] {color:white}
+@media(min-width:1000px) {
+  .step-panels {grid-template-columns:minmax(0,32fr) minmax(0,46fr) minmax(260px,22fr)}
+  .step-panels > div > div:nth-child(2) {padding:10px}
+}
+@media(min-width:740px) and (max-width:999px) {
+  .step-panels {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .step-panels > div:last-child {grid-column:1/-1}
+}
+@media(max-width:1279px) {
+  .lab-view header nav[aria-label="移动端导航"] {display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:4px 8px;overflow:visible}
+  .lab-view header nav button {justify-content:center}
+}
+@media(max-width:550px) {
+  .lab-view header nav[aria-label="移动端导航"] {display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .lab-view header > div {flex-wrap:wrap}
+  .lab-view main {padding-inline:10px}
+  .lab-view .cover-copy {padding-inline:6px}
+  .step-view > div:first-child button {padding-inline:6px}
+  .step-view .brick-btn {padding-inline:8px}
+  .step-panels > div:nth-child(2) .items-center {flex-wrap:wrap}
+  .step-panels > div > div:nth-child(2) {padding:8px}
+}

@@ -85,7 +85,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={`min-h-screen flex flex-col ${presentationMode ? 'presentation-mode' : ''}`}>
+      <div className={`${pageIdx === 0 || pageIdx === 5 ? "lab-view" : ""} min-h-screen flex flex-col ${presentationMode ? 'presentation-mode' : ''}`}>
         {/* Presentation Mode Bar OR Exact Series 3-Zone Cream Top Bar */}
         {presentationMode ? (
           <PresentationBar

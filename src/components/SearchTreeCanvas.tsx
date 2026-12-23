@@ -18,10 +18,10 @@ interface PositionedNode {
   y: number;
 }
 
-const X_GAP = 68;
-const Y_GAP = 76;
-const NODE_W = 58;
-const NODE_H = 42;
+const X_GAP = 86;
+const Y_GAP = 104;
+const NODE_W = 74;
+const NODE_H = 48;
 
 export function SearchTreeCanvas({
   nodes,
@@ -93,6 +93,11 @@ export function SearchTreeCanvas({
       if (x > maxX) maxX = x;
     }
 
+    // Balance the visible extent around the root, including one-sided trees.
+    const rootX = (xMap.get(0) ?? 0) + 52;
+    const half = Math.max(190, rootX, maxX - rootX + 52);
+    for (const p of posList) p.x += half - rootX;
+
     const posMap = new Map(posList.map((p) => [p.node.id, p]));
     const edgeList: Array<{parent: PositionedNode; child: PositionedNode}> = [];
     for (const p of posList) {
@@ -105,8 +110,8 @@ export function SearchTreeCanvas({
     return {
       positioned: posList,
       edges: edgeList,
-      viewBoxW: Math.max(480, maxX + 68),
-      viewBoxH: Math.max(300, maxDepth * Y_GAP + 108),
+      viewBoxW: half * 2,
+      viewBoxH: Math.max(260, maxDepth * Y_GAP + 108),
     };
   }, [visibleNodes]);
 
@@ -164,7 +169,7 @@ export function SearchTreeCanvas({
             onClick={() => setHidePruned((p) => !p)}
             className={`px-2.5 py-1 text-xs font-bold rounded-md border-2 border-[#25262a] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 cursor-pointer ${
               hidePruned
-                ? 'bg-[#f6c823] text-[#25262a]'
+                ? 'bg-blue-700 text-white'
                 : 'bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
@@ -202,10 +207,10 @@ export function SearchTreeCanvas({
       </div>
 
       {/* Studded LEGO Sand Baseplate Viewport */}
-      <div className="relative flex-1 overflow-hidden rounded-[10px] border-2 border-[#25262a] bg-[#e9e4d7] cursor-grab active:cursor-grabbing min-h-[300px]">
+      <div className="relative flex-1 overflow-hidden rounded-[10px] border-2 border-[#25262a] bg-gray-50 cursor-grab active:cursor-grabbing tree-stage min-h-[345px]">
         <svg
           viewBox={`0 0 ${viewBoxW} ${viewBoxH}`}
-          className="w-full h-full"
+          className="absolute inset-0 w-full h-full"
           preserveAspectRatio="xMidYMin meet"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -221,7 +226,7 @@ export function SearchTreeCanvas({
               <circle cx="9" cy="9" r="1.8" fill="rgba(166, 156, 134, 0.55)" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#tree-studs)" />
+          <rect width="100%" height="100%" fill="#f7f8fa" />
 
           <g
             transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}
@@ -241,19 +246,19 @@ export function SearchTreeCanvas({
               let dashArray: string | undefined;
 
               if (onOptPath) {
-                stroke = '#35925b';
+                stroke = '#197348';
                 strokeWidth = 5;
               } else if (onActivePath) {
-                stroke = '#2f79c3';
+                stroke = '#485463';
                 strokeWidth = 4;
               } else if (isPruned) {
-                stroke = '#e74636';
+                stroke = '#bd343b';
                 strokeWidth = 2.2;
                 dashArray = '5 3';
               }
 
-              const mx = (parent.x + child.x) / 2;
-              const my = (parent.y + child.y) / 2;
+              const mx = parent.x + (child.x - parent.x) * 0.31;
+              const my = (parent.y + child.y) / 2 - 12;
 
               return (
                 <g key={`${parent.node.id}-${child.node.id}`}>
@@ -268,10 +273,10 @@ export function SearchTreeCanvas({
                     strokeLinecap="round"
                   />
                   <rect
-                    x={mx - 8.5}
-                    y={my - 7.5}
-                    width="17"
-                    height="15"
+                    x={mx - 10}
+                    y={my - 9.5}
+                    width="20"
+                    height="19"
                     rx="4"
                     fill="#FFFFFF"
                     stroke="#25262a"
@@ -279,11 +284,11 @@ export function SearchTreeCanvas({
                   />
                   <text
                     x={mx}
-                    y={my + 3.5}
+                    y={my + 5}
                     textAnchor="middle"
-                    fontSize="10"
+                    fontSize="15"
                     fontWeight="800"
-                    fill={child.node.choice === 'include' ? '#2f79c3' : '#64748B'}
+                    fill={child.node.choice === 'include' ? '#485463' : '#64748B'}
                     className="font-mono"
                   >
                     {child.node.choice === 'include' ? '1' : '0'}
@@ -303,50 +308,50 @@ export function SearchTreeCanvas({
               let bg = '#FFFFFF';
               let side = '#94A3B8';
               let text = '#25262a';
-              let subText = '#2f79c3';
+              let subText = '#485463';
               let tag = '';
-              let tagBg = '#2f79c3';
+              let tagBg = '#485463';
               let tagText = '#FFFFFF';
 
               if (isBestLeaf || (isOpt && isComplete)) {
-                bg = '#35925b';
+                bg = '#197348';
                 side = '#1e613d';
                 text = '#FFFFFF';
-                subText = '#f6c823';
+                subText = '#fff';
                 if (isBestLeaf) {
                   tag = '最优解';
-                  tagBg = '#f6c823';
+                  tagBg = '#fff';
                   tagText = '#25262a';
                 }
               } else if (node.status === 'pruned_infeasible') {
-                bg = '#e74636';
+                bg = '#bd343b';
                 side = '#a62824';
                 text = '#FFFFFF';
                 subText = '#FFE4E6';
                 tag = '不可行';
                 tagBg = '#7F1D1D';
               } else if (node.status === 'pruned_bound') {
-                bg = '#e74636';
+                bg = '#bd343b';
                 side = '#a62824';
                 text = '#FFFFFF';
-                subText = '#f6c823';
+                subText = '#fff';
                 tag = '限界剪';
                 tagBg = '#7F1D1D';
               } else if (isExpanding) {
                 bg = '#f6c823';
                 side = '#b2820d';
                 text = '#25262a';
-                subText = '#1c508d';
+                subText = '#26313d';
                 tag = '扩展中';
-                tagBg = '#2f79c3';
+                tagBg = '#485463';
               } else if (isNext || node.status === 'queued') {
-                bg = isJustPushed ? '#93C5FD' : '#2f79c3';
-                side = '#1c508d';
+                bg = isJustPushed ? '#606c79' : '#485463';
+                side = '#26313d';
                 text = '#FFFFFF';
-                subText = '#f6c823';
+                subText = '#fff';
                 if (isNext) {
                   tag = '队首';
-                  tagBg = '#f6c823';
+                  tagBg = '#fff';
                   tagText = '#25262a';
                 }
               } else if (node.status === 'expanded') {
@@ -423,7 +428,7 @@ export function SearchTreeCanvas({
                   <text
                     textAnchor="middle"
                     y="-5"
-                    fontSize="10"
+                    fontSize="15"
                     fontWeight="900"
                     fill={text}
                     className="font-mono tabular-nums"
@@ -432,8 +437,8 @@ export function SearchTreeCanvas({
                   </text>
                   <text
                     textAnchor="middle"
-                    y="12"
-                    fontSize="11.5"
+                    y="15"
+                    fontSize="17"
                     fontWeight="900"
                     fill={subText}
                     className="font-mono tabular-nums"
@@ -443,10 +448,10 @@ export function SearchTreeCanvas({
                   {tag && (
                     <g transform={`translate(0, ${-NODE_H / 2 - 14})`}>
                       <rect
-                        x="-20"
-                        y="-7"
-                        width="40"
-                        height="14"
+                        x="-28"
+                        y="-10"
+                        width="56"
+                        height="20"
                         rx="4"
                         fill={tagBg}
                         stroke="#25262a"
@@ -454,8 +459,8 @@ export function SearchTreeCanvas({
                       />
                       <text
                         textAnchor="middle"
-                        y="3.2"
-                        fontSize="8.8"
+                        y="5"
+                        fontSize="15"
                         fontWeight="800"
                         fill={tagText}
                       >
@@ -478,7 +483,7 @@ export function SearchTreeCanvas({
                   ? '根结点'
                   : `深度 ${inspected.depth} (x${inspected.vertexId}=${inspected.choice === 'include' ? 1 : 0})`}
               </span>
-              <span className="font-mono tabular-nums text-[#2f79c3]">
+              <span className="font-mono tabular-nums text-[#485463]">
                 LB={inspected.cost}
               </span>
             </div>
@@ -486,7 +491,7 @@ export function SearchTreeCanvas({
               x = ({inspected.decisions.slice(1).map((d) => (d === -1 ? '?' : d)).join(', ')})
             </div>
             {inspected.pruneReason && (
-              <div className="mt-1 font-bold text-[#e74636]">
+              <div className="mt-1 font-bold text-[#bd343b]">
                 剪枝原因：{inspected.pruneReason}
               </div>
             )}
@@ -497,16 +502,16 @@ export function SearchTreeCanvas({
       {/* Prompt-aligned node color legend */}
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 pt-2 text-[11px] font-bold text-slate-700">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-[#2f79c3] border border-[#25262a]" /> 等待扩展
+          <span className="w-3 h-3 rounded-sm bg-[#485463] border border-[#25262a]" /> 等待扩展
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-sm bg-[#f6c823] border border-[#25262a]" /> 正在扩展
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-[#35925b] border border-[#25262a]" /> 最优解
+          <span className="w-3 h-3 rounded-sm bg-[#197348] border border-[#25262a]" /> 最优解
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-[#e74636] border border-[#25262a]" /> 被剪枝
+          <span className="w-3 h-3 rounded-sm bg-[#bd343b] border border-[#25262a]" /> 被剪枝
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-sm bg-[#CBD5E1] border border-[#25262a]" /> 已处理

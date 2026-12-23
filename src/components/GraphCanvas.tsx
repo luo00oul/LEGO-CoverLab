@@ -171,8 +171,8 @@ export function GraphCanvas({
 
   return (
     <svg
-      viewBox="0 0 560 358"
-      className={`w-full h-auto select-none ${className}`}
+      viewBox={mode === 'bnb' ? (vertices.length === 5 ? '36 36 446 308' : '32 8 514 366') : '0 0 560 358'}
+      className={`${mode === "bnb" ? "step-graph" : ""} w-full h-auto select-none ${className}`}
       role="img"
       aria-label="最小权顶点覆盖乐高积木无向图"
     >
@@ -324,8 +324,8 @@ export function GraphCanvas({
               outerOutline = '#1e613d';
               strokeWidth = 8;
             } else {
-              stroke = '#94A3B8';
-              outerOutline = '#475569';
+              stroke = '#ce4a51';
+              outerOutline = '#fff';
               strokeWidth = 5;
             }
           } else if (mode === 'matching') {
@@ -554,7 +554,12 @@ export function GraphCanvas({
             tagText = '#25262a';
           }
 
-          const radius = mode === 'bnb' ? 23 : 26;
+          if (mode === 'bnb') {
+            tagBg = '#fff';
+            tagText = '#20262f';
+            if (isDeciding) rim = '#967000';
+          }
+          const radius = mode === 'bnb' ? 31 : 26;
 
           return (
             <g
@@ -625,8 +630,8 @@ export function GraphCanvas({
 
               <text
                 textAnchor="middle"
-                y="6"
-                fontSize={mode === 'bnb' ? '16' : '18'}
+                y={mode === 'bnb' ? 9 : 6}
+                fontSize={mode === 'bnb' ? '25' : '18'}
                 fontWeight="900"
                 fill={textColor}
                 className="font-display tabular-nums"
@@ -655,7 +660,7 @@ export function GraphCanvas({
               )}
 
               {/* Weight tag tile */}
-              <g transform={`translate(0, ${radius + 14})`}>
+              <g transform={`translate(0, ${radius + (mode === "bnb" ? 24 : 14)}) scale(${mode === "bnb" ? 1.82 : 1})`}>
                 <rect
                   x={v.weight >= 100 ? -28 : -23}
                   y="-8"

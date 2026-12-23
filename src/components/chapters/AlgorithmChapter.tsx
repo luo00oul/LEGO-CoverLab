@@ -73,7 +73,7 @@ export function AlgorithmChapter() {
     step.phase === 'solution' || step.phase === 'complete'
       ? 'bg-[#e5f3ea] border-[#25262a] text-[#1e613d] shadow-[3px_3px_0_#25262a]'
       : step.phase === 'prune_bound_terminate'
-      ? 'bg-[#f6c823] border-[#25262a] text-[#25262a] shadow-[3px_3px_0_#25262a]'
+      ? 'bg-red-50 border-red-200 text-red-800 shadow-[3px_3px_0_#25262a]'
       : 'bg-[#FFFFFF] border-[#25262a] text-[#25262a] shadow-[3px_3px_0_#25262a]';
 
   const selectedIds = step.bestSolution
@@ -87,22 +87,22 @@ export function AlgorithmChapter() {
       : '0';
 
   return (
-    <div className="space-y-3.5">
+    <div className="step-view space-y-3.5">
       {/* Compact Header + Dataset Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-extrabold text-[#2f79c3]">05 · 动态算法演示</p>
+          <p className="text-xs font-extrabold text-gray-700">05 · 动态算法演示</p>
           <h2 className="text-xl sm:text-2xl font-black text-[#25262a]">
             原图 · 子集树 · 优先队列三区同步演示
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onClick={() => switchDataset('teaching')}
             className={`brick-btn px-3.5 py-1.5 text-xs sm:text-sm ${
-              dataset === 'teaching' ? 'brick-btn-yellow' : 'brick-btn-neutral'
+              dataset === 'teaching' ? 'brick-btn-blue' : 'brick-btn-neutral'
             }`}
           >
             教学样例 (5点5边)
@@ -120,9 +120,9 @@ export function AlgorithmChapter() {
       </div>
 
       {/* 3 Synchronized Panels (Tree occupies largest middle space!) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+      <div className="step-panels grid grid-cols-1 gap-3.5 items-stretch">
         {/* Left: Original Weighted Undirected Graph (3 cols) */}
-        <div className="lg:col-span-3 brick-panel overflow-hidden flex flex-col">
+        <div className="brick-panel overflow-hidden flex flex-col">
           <LegoBrickHeader
             color="green"
             title="赋权无向图"
@@ -130,7 +130,7 @@ export function AlgorithmChapter() {
             compact
             right={
               decidingVertexId !== null && (
-                <span className="text-[11px] font-bold text-[#e74636]">
+                <span className="text-sm font-bold bg-yellow-300 px-2 rounded">
                   v{decidingVertexId}
                 </span>
               )
@@ -158,13 +158,13 @@ export function AlgorithmChapter() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#25262a]" /> 未决
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f6c823] border border-[#1c508d]" /> 当前
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#f6c823] border border-yellow-700" /> 当前
                 </span>
               </div>
 
-              <div className="rounded-lg bg-[#e9e4d7] border-2 border-[#25262a] px-2.5 py-1.5 text-[11px] font-mono font-bold text-[#25262a] tabular-nums space-y-0.5">
+              <div className="rounded-lg bg-gray-50 border-2 border-[#25262a] px-2.5 py-1.5 text-[11px] font-mono font-bold text-[#25262a] tabular-nums space-y-0.5">
                 <div>x = ({graphDecisions.slice(1).map((d) => (d === -1 ? '?' : d)).join(', ')})</div>
-                <div className="text-[#2f79c3]">
+                <div className="text-gray-700">
                   当前费用 C = {step.phase === 'complete' ? step.bestCost : activeNode?.cost ?? 0}
                 </div>
               </div>
@@ -173,7 +173,7 @@ export function AlgorithmChapter() {
         </div>
 
         {/* Center: Dynamic Search Tree (6 cols — largest!) */}
-        <div className="lg:col-span-6 brick-panel overflow-hidden flex flex-col">
+        <div className="brick-panel overflow-hidden flex flex-col">
           <LegoBrickHeader color="blue" title="动态解空间树（子集树）" studCount={4} compact />
           <div className="p-3 flex-1 flex flex-col">
             <SearchTreeCanvas
@@ -188,7 +188,7 @@ export function AlgorithmChapter() {
         </div>
 
         {/* Right: Priority Queue & Real-Time State (3 cols) */}
-        <div className="lg:col-span-3 brick-panel overflow-hidden flex flex-col">
+        <div className="brick-panel overflow-hidden flex flex-col">
           <LegoBrickHeader color="yellow" title="优先队列与状态" studCount={2} compact />
           <div className="p-3 flex-1 flex flex-col">
             <PriorityQueuePanel
@@ -207,14 +207,14 @@ export function AlgorithmChapter() {
       {step.phase === 'complete' && (
         <div className="rounded-xl border-2 border-[#25262a] bg-[#35925b] text-white px-4 py-2.5 shadow-[3px_3px_0_#25262a] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold">
           <div className="flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[#f6c823] shrink-0" />
+            <Trophy className="w-5 h-5 text-white shrink-0" />
             <span>
               U = {'{'}
               {selectedIds.join(', ')}
               {'}'} · x = ({step.bestSolution?.slice(1).join(', ')})
             </span>
           </div>
-          <div className="font-mono font-black text-[#f6c823] tabular-nums">
+          <div className="font-mono font-black text-white tabular-nums">
             最小费用：{weightFormula}
           </div>
         </div>
@@ -243,7 +243,7 @@ export function AlgorithmChapter() {
                 setIsPlaying((p) => !p);
               }}
               className={`brick-btn px-3.5 py-1.5 text-xs sm:text-sm ${
-                isPlaying ? 'brick-btn-yellow' : 'brick-btn-blue'
+                isPlaying ? 'brick-btn-blue' : 'brick-btn-blue'
               }`}
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -278,14 +278,14 @@ export function AlgorithmChapter() {
                 setIsPlaying(false);
                 setStepIdx(steps.length - 1);
               }}
-              className="brick-btn brick-btn-green px-3 py-1.5 text-xs sm:text-sm"
+              className="brick-btn brick-btn-blue px-3 py-1.5 text-xs sm:text-sm"
             >
               <FastForward className="w-4 h-4" />
               直接结果
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-0.5 p-0.5 bg-white/90 rounded-lg border-2 border-[#25262a] text-xs font-bold">
               {[
                 {label: '慢', ms: 1700},
@@ -298,7 +298,7 @@ export function AlgorithmChapter() {
                   onClick={() => setSpeedMs(opt.ms)}
                   className={`px-2 py-0.5 rounded cursor-pointer ${
                     speedMs === opt.ms
-                      ? 'bg-[#f6c823] text-[#25262a]'
+                      ? 'bg-blue-700 text-white'
                       : 'text-slate-600'
                   }`}
                 >
@@ -318,13 +318,13 @@ export function AlgorithmChapter() {
               aria-label="步骤进度条"
               className="w-28 sm:w-40 accent-[#2f79c3] cursor-pointer"
             />
-            <span className="font-mono text-xs font-black tabular-nums bg-[#25262a] text-[#f6c823] px-2 py-1 rounded-md">
+            <span className="font-mono text-xs font-black tabular-nums bg-[#25262a] text-white px-2 py-1 rounded-md">
               {safeIdx + 1}/{steps.length}
             </span>
           </div>
         </div>
 
-        <div className="pt-1 border-t border-black/10 text-xs sm:text-sm leading-relaxed">
+        <div className="pt-1 border-t border-black/10 text-base leading-relaxed">
           <strong className="font-black mr-2">{step.title}：</strong>
           <span className="font-medium">{step.explanation}</span>
         </div>
