@@ -155,7 +155,7 @@ export const COURSE_INFO = {
 
 export const TEAM_MEMBERS = {
   leader: '罗瑞恒',
-  members: ['冉晨洋', '汪林波', '张思怡', '左佳豪', '周若涵'],
+  members: ['冉晨洋', '汪林波', '张思怡', '左佳豪'],
 };
 
 export interface ChapterMeta {
