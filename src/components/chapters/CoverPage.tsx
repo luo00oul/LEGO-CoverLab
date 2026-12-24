@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {ArrowRight, Pause, Play, StepForward} from 'lucide-react';
-import {COURSE_INFO, SAMPLE_EDGES, SAMPLE_VERTICES, TEAM_MEMBERS} from '../../data/problemData';
+import {COURSE_INFO, SAMPLE_EDGES, SAMPLE_VERTICES} from '../../data/problemData';
 
 // Keep the cover schematic separate from the detailed teaching maps.
 const positions: Record<number, [number, number]> = {
@@ -94,10 +94,6 @@ export function CoverPage({onStart, onChallenge}: {onStart: () => void; onChalle
         <div className="my-7 flex flex-wrap gap-4">
           <button className="brick-btn brick-btn-blue" onClick={onStart}>开始探索 <ArrowRight size={18} /></button>
           <button className="brick-btn brick-btn-neutral" onClick={onChallenge}>直接挑战</button>
-        </div>
-        <div className="border-t border-stone-300 pt-4 text-sm leading-6 text-slate-600">
-          
-          <p>组长 {TEAM_MEMBERS.leader}　组员 {TEAM_MEMBERS.members.join('、')}</p>
         </div>
       </section>
       <section className="city-board brick-panel" aria-label="城市道路覆盖示例">
