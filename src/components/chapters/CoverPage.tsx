@@ -83,7 +83,7 @@ export function CoverPage({onStart, onChallenge}: {onStart: () => void; onChalle
       <section className="cover-copy">
         <p className="flex items-center gap-3 text-sm font-bold">
           <span className="kit-number">6-2</span>
-          {COURSE_INFO.university} · {COURSE_INFO.session}
+          
         </p>
         <h1>最小权顶点覆盖<br /><span>实验室</span></h1>
         <p className="font-mono text-sm tracking-wider text-slate-600">{COURSE_INFO.titleEn}</p>
@@ -96,7 +96,7 @@ export function CoverPage({onStart, onChallenge}: {onStart: () => void; onChalle
           <button className="brick-btn brick-btn-neutral" onClick={onChallenge}>直接挑战</button>
         </div>
         <div className="border-t border-stone-300 pt-4 text-sm leading-6 text-slate-600">
-          <p className="font-bold">{COURSE_INFO.major} · {COURSE_INFO.course}</p>
+          
           <p>组长 {TEAM_MEMBERS.leader}　组员 {TEAM_MEMBERS.members.join('、')}</p>
         </div>
       </section>
