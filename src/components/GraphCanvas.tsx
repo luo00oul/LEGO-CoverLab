@@ -699,7 +699,7 @@ export function GraphCanvas({
               {mode === 'city' && showCityOverlay && v.landmark && (
                 <text
                   textAnchor="middle"
-                  y={radius + 37}
+                  x={v.id === 7 ? -55 : 0} y={v.id === 7 ? 4 : radius + 37}
                   fontSize="11"
                   fontWeight="800"
                   fill="#25262a"
