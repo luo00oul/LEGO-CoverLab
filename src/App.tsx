@@ -223,7 +223,7 @@ export default function App() {
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span>
-                  {COURSE_INFO.brand} · {COURSE_INFO.university}{COURSE_INFO.course} · {COURSE_INFO.session}
+                  {COURSE_INFO.brand}
                 </span>
                 <span className="hidden sm:inline text-[#6e6c73]">
                   · {pageIdx === 5 ? 'PageUp/PageDown 翻页' : '键盘 ← / → 翻页'}
