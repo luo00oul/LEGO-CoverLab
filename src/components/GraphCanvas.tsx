@@ -468,7 +468,7 @@ export function GraphCanvas({
               )}
 
               {mode === 'city' && showCityOverlay && edge.street && (
-                <g transform={`translate(${midX}, ${midY - 12})`}>
+                <g transform={`translate(${midX + (isSameEdge(edge, [6, 7]) ? 55 : 0)}, ${midY - 12})`}>
                   <rect
                     x="-25"
                     y="-9"
